@@ -1,0 +1,39 @@
+:root {
+  --portfolio-primary: #1b4b82;
+  --portfolio-accent: #f5a524;
+}
+
+body.kcBodyClass {
+  background: linear-gradient(135deg, #0b1f3a, #102a4c);
+  color: #fdfdfd;
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.login-pf body {
+  background: transparent;
+}
+
+.kc-logo-text {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--portfolio-accent);
+}
+
+.kc-logo-text span {
+  color: #fff;
+}
+
+.pf-c-button.pf-m-primary {
+  background-color: var(--portfolio-primary);
+  border-color: var(--portfolio-primary);
+}
+
+.pf-c-button.pf-m-primary:hover {
+  background-color: #163a63;
+  border-color: #163a63;
+}
+
+.pf-c-card {
+  border-radius: 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}

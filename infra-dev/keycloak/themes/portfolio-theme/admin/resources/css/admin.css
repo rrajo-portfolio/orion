@@ -1,0 +1,26 @@
+:root {
+  --portfolio-primary: #1f3b60;
+  --portfolio-accent: #f5a524;
+}
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.pf-c-page__sidebar {
+  background-color: #101f33;
+}
+
+.pf-c-page__header {
+  background-color: var(--portfolio-primary);
+}
+
+.pf-c-button.pf-m-primary {
+  background-color: var(--portfolio-primary);
+  border-color: var(--portfolio-primary);
+}
+
+.pf-c-button.pf-m-primary:hover {
+  background-color: #152844;
+  border-color: #152844;
+}

@@ -1,0 +1,51 @@
+<section class="dashboard-page">
+  <app-dashboard-hero></app-dashboard-hero>
+
+  <section class="highlight-section">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">{{ 'dashboard.hero.eyebrow' | translate }}</p>
+        <h2>{{ 'dashboard.highlight.title' | translate }}</h2>
+      </div>
+    </div>
+    <div class="highlight-grid" *ngIf="highlightedProducts$ | async as highlighted; else highlightEmpty">
+      <article class="highlight-card" *ngFor="let product of highlighted">
+        <div class="card-icon">
+          <lucide-icon name="Sparkles" size="18"></lucide-icon>
+        </div>
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description || ('catalog.noDescription' | translate) }}</p>
+        <span>{{ product.price | currency: (product.currency || 'EUR') }}</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="endpoints-section">
+    <div class="section-header">
+      <div>
+        <p class="eyebrow">{{ 'dashboard.hero.eyebrow' | translate }}</p>
+        <h2>{{ 'dashboard.endpoints.title' | translate }}</h2>
+        <p>{{ 'dashboard.endpoints.description' | translate }}</p>
+      </div>
+    </div>
+    <div class="endpoints-grid">
+      <article class="endpoint-card" *ngFor="let endpoint of endpoints">
+        <div class="endpoint-icon">
+          <lucide-icon [name]="endpoint.icon" size="20"></lucide-icon>
+        </div>
+        <h3>{{ endpoint.labelKey | translate }}</h3>
+        <p>{{ endpoint.description }}</p>
+        <a class="btn btn-text" [href]="endpoint.link" target="_blank" rel="noopener">
+          <lucide-icon name="ExternalLink" size="16"></lucide-icon>
+          {{ 'dashboard.endpoints.open' | translate }}
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <ng-template #highlightEmpty>
+    <div class="empty-state">
+      {{ 'dashboard.highlight.empty' | translate }}
+    </div>
+  </ng-template>
+</section>
